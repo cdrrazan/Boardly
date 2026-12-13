@@ -187,7 +187,7 @@ features:
         notify: assignees
 ```
 
-Full reference: [`project-automation.example.yml`](./project-automation.example.yml).
+Every key with its type and default: [**Configuration reference**](./docs/CONFIGURATION.md). A commented sample file: [`project-automation.example.yml`](./project-automation.example.yml).
 
 ## 📣 Notifications (Slack & email)
 
