@@ -50620,6 +50620,7 @@ const staleRuleSchema = object({
         .default("assignees"),
     message: schemas_string().optional(),
 });
+/** Zod schema for the whole config file; the single source of truth for its shape and defaults. */
 const configSchema = object({
     project: object({
         owner: schemas_string().min(1),
@@ -50979,6 +50980,12 @@ const PROJECT_BODY = /* GraphQL */ `
     nodes { ${ITEM_FIELDS} }
   }
 `;
+/**
+ * Build the paged project query for an org- or user-owned project. Projects v2
+ * live under a different root type for each owner, so the root is chosen here.
+ * @param ownerType - `"org"` or `"user"`, from `project.type` in config.
+ * @returns A GraphQL document taking `$owner`, `$number` and `$cursor`.
+ */
 const projectQuery = (ownerType) => {
     const root = ownerType === "org" ? "organization" : "user";
     return /* GraphQL */ `
@@ -50991,6 +50998,7 @@ const projectQuery = (ownerType) => {
     }
   `;
 };
+/** Set a single-select field (e.g. Status, Priority) on a project item. */
 const setSingleSelectMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
     updateProjectV2ItemFieldValue(input: {
@@ -50999,6 +51007,7 @@ const setSingleSelectMutation = /* GraphQL */ `
     }) { projectV2Item { id } }
   }
 `;
+/** Move a project item into an iteration (sprint). */
 const setIterationMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $iterationId: String!) {
     updateProjectV2ItemFieldValue(input: {
@@ -51007,6 +51016,7 @@ const setIterationMutation = /* GraphQL */ `
     }) { projectV2Item { id } }
   }
 `;
+/** Write a number field on a project item (used for sub-issue progress %). */
 const setNumberMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $number: Float!) {
     updateProjectV2ItemFieldValue(input: {
@@ -51015,6 +51025,10 @@ const setNumberMutation = /* GraphQL */ `
     }) { projectV2Item { id } }
   }
 `;
+/**
+ * Reorder an item on the board. Omitting `$afterId` moves it to the top; the
+ * order only shows on views sorted manually.
+ */
 const setPositionMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $afterId: ID) {
     updateProjectV2ItemPosition(input: {
@@ -67747,6 +67761,7 @@ function valueFor(item, fieldName) {
     const lower = fieldName.toLowerCase();
     return item.fieldValues.find((v) => v.fieldName.toLowerCase() === lower);
 }
+/** The item's Status option name, or undefined if unset. */
 function statusOf(item, cfg) {
     return valueFor(item, cfg.fields.status)?.singleSelect?.name;
 }

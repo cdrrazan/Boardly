@@ -1,5 +1,6 @@
 import * as core from "@actions/core";
 
+/** One row of the audit trail: what a feature did (or would do) to which target. */
 export interface AuditEntry {
   feature: string;
   action: string;

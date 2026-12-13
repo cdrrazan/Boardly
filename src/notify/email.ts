@@ -1,6 +1,11 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import type { NotifyChannel, Report } from "./types.js";
 
+/**
+ * SMTP settings for {@link EmailChannel}. `user`/`pass` are the resolved secret
+ * values (read from the env vars named in config); omit both for an
+ * unauthenticated relay.
+ */
 export interface EmailConfig {
   host: string;
   port: number;
