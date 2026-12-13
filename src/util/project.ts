@@ -23,6 +23,7 @@ function valueFor(item: ProjectItem, fieldName: string): FieldValue | undefined 
   return item.fieldValues.find((v) => v.fieldName.toLowerCase() === lower);
 }
 
+/** The item's Status option name, or undefined if unset. */
 export function statusOf(item: ProjectItem, cfg: Config): string | undefined {
   return valueFor(item, cfg.fields.status)?.singleSelect?.name;
 }

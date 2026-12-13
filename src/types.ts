@@ -1,5 +1,6 @@
 /** Normalized view of a Projects (v2) board, decoupled from the raw GraphQL shape. */
 
+/** One sprint of an Iteration field, as configured on the project. */
 export interface IterationInfo {
   id: string;
   title: string;
@@ -7,6 +8,7 @@ export interface IterationInfo {
   duration: number; // days
 }
 
+/** A custom field on the project; option/iteration lists are only set for the matching `dataType`. */
 export interface ProjectField {
   id: string;
   name: string;
@@ -16,6 +18,7 @@ export interface ProjectField {
   completedIterations?: IterationInfo[]; // most recent first
 }
 
+/** The issue or pull request behind a project card. Draft issues have no content. */
 export interface IssueContent {
   type: "Issue" | "PullRequest";
   nodeId: string;
@@ -40,6 +43,7 @@ export interface IssueContent {
   parent?: { number: number; title: string; url: string };
 }
 
+/** A card's value for one field, with `updatedAt` used as the "time in status" signal. */
 export interface FieldValue {
   fieldName: string;
   updatedAt: string;
@@ -51,6 +55,7 @@ export interface FieldValue {
   date?: string;
 }
 
+/** One card on the board: its field values plus the linked issue/PR, if any. */
 export interface ProjectItem {
   id: string;
   updatedAt: string;
@@ -58,6 +63,7 @@ export interface ProjectItem {
   content?: IssueContent;
 }
 
+/** The whole project as fetched once per run; every feature reads from this snapshot. */
 export interface ProjectGraph {
   id: string;
   title: string;

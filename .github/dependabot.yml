@@ -1,0 +1,23 @@
+# Weekly dependency updates. Minor and patch bumps are grouped into one PR per
+# ecosystem; majors arrive as their own PRs so they can be reviewed alone.
+# Note: npm updates that touch runtime deps need `npm run build` and a dist/
+# commit before CI goes green.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

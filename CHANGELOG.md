@@ -25,11 +25,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - Three new use-case recipes — [14 · Sprint start](./docs/use-cases/14-sprint-start.md), [15 · Auto-assign](./docs/use-cases/15-auto-assign.md), [16 · Sprint runway](./docs/use-cases/16-sprint-runway.md) — bringing the cookbook to 16.
+- A full [configuration reference](./docs/CONFIGURATION.md): every action input and config key with its type and default.
+- TSDoc on the remaining exported types, GraphQL documents and config schema.
 - A worked end-to-end sample under [`examples/`](./examples) — a full config plus the workflow that runs it, with Slack and email enabled.
 - Marketing site refreshed: eleven automations, the reviewer-aware nudge story, and an animated config walkthrough.
 
 ### Tooling
 - Test suite grown to 62 unit tests, covering the new features plus their dry-run paths.
+- ESLint (flat config, `typescript-eslint` recommended) with `npm run lint` / `lint:fix`. Not yet enforced in CI while the existing offenses are cleaned up.
+- Dependabot for npm and GitHub Actions: weekly, minor/patch grouped.
+- Node version pinned in `.nvmrc`; CI and PR-check workflows read it from there.
+- `.editorconfig`, `.gitattributes` (LF endings, `dist/` marked generated) and `CODEOWNERS`.
 
 ## [1.0.0] — 2026-07-09
 

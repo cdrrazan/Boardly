@@ -40,6 +40,7 @@ const staleRuleSchema = z.object({
   message: z.string().optional(),
 });
 
+/** Zod schema for the whole config file; the single source of truth for its shape and defaults. */
 export const configSchema = z.object({
   project: z.object({
     owner: z.string().min(1),
@@ -147,6 +148,7 @@ export const configSchema = z.object({
   }).optional(),
 });
 
+/** A validated config with every default filled in. */
 export type Config = z.infer<typeof configSchema>;
 
 /**

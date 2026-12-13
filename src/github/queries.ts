@@ -105,6 +105,12 @@ const PROJECT_BODY = /* GraphQL */ `
   }
 `;
 
+/**
+ * Build the paged project query for an org- or user-owned project. Projects v2
+ * live under a different root type for each owner, so the root is chosen here.
+ * @param ownerType - `"org"` or `"user"`, from `project.type` in config.
+ * @returns A GraphQL document taking `$owner`, `$number` and `$cursor`.
+ */
 export const projectQuery = (ownerType: "org" | "user"): string => {
   const root = ownerType === "org" ? "organization" : "user";
   return /* GraphQL */ `
@@ -118,6 +124,7 @@ export const projectQuery = (ownerType: "org" | "user"): string => {
   `;
 };
 
+/** Set a single-select field (e.g. Status, Priority) on a project item. */
 export const setSingleSelectMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
     updateProjectV2ItemFieldValue(input: {
@@ -127,6 +134,7 @@ export const setSingleSelectMutation = /* GraphQL */ `
   }
 `;
 
+/** Move a project item into an iteration (sprint). */
 export const setIterationMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $iterationId: String!) {
     updateProjectV2ItemFieldValue(input: {
@@ -136,6 +144,7 @@ export const setIterationMutation = /* GraphQL */ `
   }
 `;
 
+/** Write a number field on a project item (used for sub-issue progress %). */
 export const setNumberMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $number: Float!) {
     updateProjectV2ItemFieldValue(input: {
@@ -145,6 +154,10 @@ export const setNumberMutation = /* GraphQL */ `
   }
 `;
 
+/**
+ * Reorder an item on the board. Omitting `$afterId` moves it to the top; the
+ * order only shows on views sorted manually.
+ */
 export const setPositionMutation = /* GraphQL */ `
   mutation($projectId: ID!, $itemId: ID!, $afterId: ID) {
     updateProjectV2ItemPosition(input: {

@@ -19,7 +19,7 @@ cd Boardly
 npm install
 ```
 
-Requires **Node.js ≥ 24**.
+Requires **Node.js ≥ 24** (pinned in `.nvmrc`, so `nvm use` picks it up).
 
 ### Everyday commands
 
@@ -28,6 +28,7 @@ Requires **Node.js ≥ 24**.
 | `npm run typecheck` | Type-check with `tsc --noEmit` |
 | `npm test` | Run the unit suite (`node:test` + `tsx`) |
 | `npm run build` | Bundle `src/` → `dist/index.js` with `ncc` |
+| `npm run lint` | Lint `src/` and `test/` with ESLint (`npm run lint:fix` applies safe fixes). Not yet enforced in CI: the existing code has known offenses. |
 | `npm run all` | typecheck + test + build (run this before every PR) |
 
 ## Project layout

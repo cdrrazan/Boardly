@@ -5,3 +5,6 @@ node_modules/
 .env.*
 coverage/
 *.tsbuildinfo
+
+# Personal Claude Code overrides
+CLAUDE.local.md
