@@ -240,6 +240,7 @@ npm run typecheck   # tsc --noEmit
 npm test            # unit tests (node:test + tsx)
 npm run build       # bundle src -> dist/index.js (committed; required for JS actions)
 npm run all         # typecheck + test + build
+npm run lint        # ESLint (not yet enforced in CI)
 ```
 
 The bundled `dist/index.js` is committed so the action runs without a build step. Rebuild and commit it whenever you change `src/`.
