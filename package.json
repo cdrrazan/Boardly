@@ -36,9 +36,9 @@
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
-    "@octokit/graphql": "^9.0.5",
-    "js-yaml": "^5.5.0",
-    "nodemailer": "^10.6.0",
+    "@octokit/graphql": "^9.0.6",
+    "js-yaml": "^5.6.0",
+    "nodemailer": "^10.6.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
