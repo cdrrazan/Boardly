@@ -1,0 +1,7 @@
+# Normalize line endings to LF in the repo.
+* text=auto eol=lf
+
+# Bundled action output (built by `npm run build`): GitHub collapses it in PR
+# diffs and leaves it out of the language stats.
+dist/** linguist-generated=true
+package-lock.json linguist-generated=true
